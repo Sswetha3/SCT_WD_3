@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robo Tic Tac Toe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+```
+<!-- BACKGROUND -->
+
+<div class="background">
+
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+    <div class="cloud cloud3"></div>
+
+    <div class="rainbow">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <div class="hill hill-left"></div>
+    <div class="hill hill-right"></div>
+
+</div>
+
+<!-- CONFETTI -->
+
+<div id="confetti"></div>
+
+<!-- ================================= -->
+<!-- WELCOME SCREEN -->
+<!-- ================================= -->
+
+<section
+    id="welcomeScreen"
+    class="screen active">
+
+    <div class="hero">
+
+        <div class="robot">
+
+            <div class="robot-head">
+                <div class="robot-face">
+                    😊
+                </div>
+            </div>
+
+            <div class="robot-body"></div>
+
+        </div>
+
+        <div class="speech-cloud">
+
+            <h1>
+                Hello Friend! 👋
+            </h1>
+
+            <h2>
+                Welcome to Robo Tic Tac Toe
+            </h2>
+
+            <p>
+                Let's start our adventure!
+            </p>
+
+            <button
+                id="startBtn"
+                class="start-btn">
+
+                🚀 Let's Start
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================================= -->
+<!-- MODE SCREEN -->
+<!-- ================================= -->
+
+<section
+    id="modeScreen"
+    class="screen">
+
+    <div class="hero">
+
+        <div class="robot">
+
+            <div class="robot-head">
+                <div class="robot-face">
+                    😍
+                </div>
+            </div>
+
+            <div class="robot-body"></div>
+
+        </div>
+
+        <div class="speech-cloud">
+
+            <h1>
+                Who would you like to play with?
+            </h1>
+
+            <div class="mode-buttons">
+
+                <button
+                    id="friendBtn"
+                    class="friend-btn">
+
+                    👦 Play With Friend
+
+                </button>
+
+                <button
+                    id="robotBtn"
+                    class="robot-btn">
+
+                    🤖 Play With Robo
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================================= -->
+<!-- DIFFICULTY SCREEN -->
+<!-- ================================= -->
+
+<section
+    id="difficultyScreen"
+    class="screen">
+
+    <div class="hero">
+
+        <div class="robot">
+
+            <div class="robot-head">
+                <div class="robot-face">
+                    🤖
+                </div>
+            </div>
+
+            <div class="robot-body"></div>
+
+        </div>
+
+        <div class="speech-cloud">
+
+            <h1>
+                Choose Difficulty
+            </h1>
+
+            <div class="mode-buttons">
+
+                <button
+                    id="easyBtn"
+                    class="easy-btn">
+
+                    😊 Easy
+
+                </button>
+
+                <button
+                    id="mediumBtn"
+                    class="medium-btn">
+
+                    😎 Medium
+
+                </button>
+
+                <button
+                    id="hardBtn"
+                    class="hard-btn">
+
+                    🔥 Hard
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================================= -->
+<!-- GAME SCREEN -->
+<!-- ================================= -->
+
+<section
+    id="gameScreen"
+    class="screen">
+
+    <div class="game-layout">
+
+        <!-- LEFT -->
+
+        <div class="left-panel">
+
+            <button
+                id="backBtn"
+                class="circle-btn">
+
+                ←
+
+            </button>
+
+            <div class="robot small-robot">
+
+                <div class="robot-head">
+
+                    <div
+                        id="robotMood"
+                        class="robot-face">
+
+                        😊
+
+                    </div>
+
+                </div>
+
+                <div class="robot-body"></div>
+
+            </div>
+
+            <div
+                id="statusText"
+                class="mini-cloud">
+
+                Your Turn!
+
+            </div>
+
+        </div>
+
+        <!-- BOARD -->
+
+        <div class="board">
+
+            <div class="cell" data-index="0"></div>
+            <div class="cell" data-index="1"></div>
+            <div class="cell" data-index="2"></div>
+
+            <div class="cell" data-index="3"></div>
+            <div class="cell" data-index="4"></div>
+            <div class="cell" data-index="5"></div>
+
+            <div class="cell" data-index="6"></div>
+            <div class="cell" data-index="7"></div>
+            <div class="cell" data-index="8"></div>
+
+        </div>
+
+        <!-- SCORE -->
+
+        <div class="score-card">
+
+            <div class="score-box">
+
+                <h3>
+                    Player (X)
+                </h3>
+
+                <span id="playerScore">
+                    0
+                </span>
+
+            </div>
+
+            <hr>
+
+            <div class="score-box">
+
+                <h3>
+                    Robo (O)
+                </h3>
+
+                <span id="robotScore">
+                    0
+                </span>
+
+            </div>
+
+            <button
+                id="restartBtn"
+                class="restart-btn">
+
+                🔄 Restart
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================================= -->
+<!-- WINNER SCREEN -->
+<!-- ================================= -->
+
+<section
+    id="winnerScreen"
+    class="screen">
+
+    <div class="hero">
+
+        <div class="robot">
+
+            <div class="robot-head">
+
+                <div
+                    id="winnerFace"
+                    class="robot-face">
+
+                    🏆
+
+                </div>
+
+            </div>
+
+            <div class="robot-body"></div>
+
+        </div>
+
+        <div class="speech-cloud">
+
+            <h1
+                id="winnerTitle">
+
+                You Won!
+
+            </h1>
+
+            <p
+                id="winnerMessage">
+
+                Congratulations!
+
+            </p>
+
+            <div class="winner-buttons">
+
+                <button
+                    id="playAgainBtn"
+                    class="play-btn">
+
+                    🎮 Play Again
+
+                </button>
+
+                <button
+                    id="homeBtn"
+                    class="home-btn">
+
+                    🏠 Home
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script src="script.js"></script>
+```
+
+</body>
+</html>
